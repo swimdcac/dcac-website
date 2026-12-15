@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'preact/hooks'
+import pools from '../content/pools.json'
 
 export const CALENDAR_ID = 'q4p026gk42gbn5d4f6qfl9fpfo@group.calendar.google.com'
 /** The club swims on DC time; everyone sees ET regardless of where they're browsing from. */
@@ -55,6 +56,8 @@ export interface Practice {
   location: string
   /** Full location string as entered in Google Calendar — used for calendar exports. */
   fullLocation: string
+  /** The pool on the directions page this practice is at, if it's one we list. */
+  poolId: string | null
   start: Date
   end: Date
   /** The day's focus, copied down so calendar exports can carry it. */
@@ -175,6 +178,16 @@ function formatTime(dt: Date) {
   return minute === '00' ? `${get('hour')}${ampm}` : `${get('hour')}:${minute}${ampm}`
 }
 
+/**
+ * The pool a calendar location refers to. Locations are typed by hand, so
+ * each pool lists the names and street addresses it shows up under
+ * (calendarMatch in pools.json); any one of them appearing is a match.
+ */
+function poolFor(loc: string) {
+  const text = loc.toLowerCase()
+  return pools.find(p => p.calendarMatch.some(m => text.includes(m.toLowerCase())))?.id ?? null
+}
+
 function shortLocation(loc: string) {
   return loc
     .split(',')[0]
@@ -289,6 +302,7 @@ export function useSchedule(range: Range = 'week', monthOffset = 0) {
             time: formatTime(startAt),
             location: e.location ? shortLocation(e.location) : '',
             fullLocation: e.location ?? '',
+            poolId: e.location ? poolFor(e.location) : null,
             start: startAt,
             end: endAt,
             theme: day.theme,

@@ -6,9 +6,12 @@
     "name": "Deanwood Aquatic Center",
     "type": "indoor",
     "address": ["1350 49th St NE", "Washington, DC 20019"],
+    "summary": "Inside Deanwood Recreation Center, across the street from the Deanwood Metro.",
     "lockerRooms": { "mens": true, "womens": true, "family": true },
     "directions": "The pool is located within Deanwood Recreation Center. Street parking is available.",
-    "metro": { "station": "Deanwood", "lines": ["orange"], "distance": "Across the street from" }
+    "metro": { "station": "Deanwood", "lines": ["orange"], "distance": "Across the street from" },
+    "calendarMatch": ["Deanwood", "1350 49th St"],
+    "bikeshare": { "stationId": "0825baa3-1f3f-11e7-bf6b-3863bb334450", "name": "Deanwood Rec Center", "lat": 38.908473, "lon": -76.933099 }
   },
   {
     "id": "dunbar",
@@ -17,9 +20,12 @@
     "name": "Dunbar Aquatic Center",
     "type": "indoor",
     "address": ["101 N St NW", "Washington, DC 20001"],
+    "summary": "Inside Dunbar High School. The pool entrance is at O St and 1st St NW.",
     "lockerRooms": { "mens": true, "womens": true, "family": false },
     "directions": "The pool is located in Dunbar Senior High School. The pool entrance is at O St NW and 1st St NW. Look for the double glass doors next to the pickup/drop-off driveway. Street parking is available along O St NW.",
-    "metro": { "station": "NoMa-Gallaudet U", "lines": ["red"], "distance": "4 blocks from" }
+    "metro": { "station": "NoMa-Gallaudet U", "lines": ["red"], "distance": "4 blocks from" },
+    "calendarMatch": ["Dunbar", "101 N St NW"],
+    "bikeshare": { "stationId": "082619e1-1f3f-11e7-bf6b-3863bb334450", "name": "1st & O St NW", "lat": 38.908643, "lon": -77.012365 }
   },
   {
     "id": "gallaudet",
@@ -27,9 +33,12 @@
     "name": "Gallaudet University Field House",
     "type": "indoor",
     "address": ["800 Florida Ave NE", "Gallaudet Field House (Lincoln Cir NE, next to the track and football field)", "Washington, DC 20002"],
+    "summary": "In the basement of the Field House on Gallaudet's campus, entered from the back.",
     "lockerRooms": { "mens": true, "womens": true, "family": false },
     "directions": "The pool is in the basement of the Field House, accessed from the back of the building. The parking lot is behind the Field House. From the rear parking lot, go north on the sidewalk towards the football field, then down the stairs to the pool facility (look for the blue and yellow lounge chairs).",
-    "metro": { "station": "NoMa-Gallaudet U", "lines": ["red"], "distance": "7 blocks from" }
+    "metro": { "station": "NoMa-Gallaudet U", "lines": ["red"], "distance": "7 blocks from" },
+    "calendarMatch": ["Gallaudet", "800 Florida Ave"],
+    "bikeshare": { "stationId": "08252b28-1f3f-11e7-bf6b-3863bb334450", "name": "Gallaudet / 8th St & Florida Ave NE", "lat": 38.90509, "lon": -76.9941 }
   },
   {
     "id": "takoma",
@@ -38,9 +47,12 @@
     "name": "Takoma Aquatic & Recreation Center",
     "type": "indoor",
     "address": ["300 Van Buren St NW", "Washington, DC 20012"],
+    "summary": "Inside Takoma Recreation Center, with a parking lot off 3rd St NW.",
     "lockerRooms": { "mens": true, "womens": true, "family": true },
     "directions": "The pool is in Takoma Recreation Center. Parking is available in the parking lot (enter near 3rd St NW and Underwood St NW). The pool entrance is on the north side of the building: from the front entrance, go downstairs and through the locker rooms to reach the pool.",
-    "metro": { "station": "Takoma", "lines": ["red"], "distance": "4 blocks south of" }
+    "metro": { "station": "Takoma", "lines": ["red"], "distance": "4 blocks south of" },
+    "calendarMatch": ["Takoma", "300 Van Buren"],
+    "bikeshare": { "stationId": "0826540e-1f3f-11e7-bf6b-3863bb334450", "name": "3rd & Underwood St NW", "lat": 38.968935, "lon": -77.016263 }
   },
   {
     "id": "wakefield",
@@ -48,8 +60,11 @@
     "name": "Wakefield Aquatics Center",
     "type": "indoor",
     "address": ["1325 S Dinwiddie St", "Arlington, VA 22206"],
+    "summary": "Inside Wakefield High School. Enter through Door #18 from the main parking lot.",
     "lockerRooms": { "mens": true, "womens": true, "family": true },
-    "directions": "The pool is inside Wakefield High School, reached from the main parking lot. Enter through Door #18, to the right of the flagpoles."
+    "directions": "The pool is inside Wakefield High School, reached from the main parking lot. Enter through Door #18, to the right of the flagpoles.",
+    "calendarMatch": ["Wakefield", "1325 S Dinwiddie"],
+    "bikeshare": { "stationId": "08257239-1f3f-11e7-bf6b-3863bb334450", "name": "Arlington Mill Cmty Center / Columbia Pike & S Dinwiddie St", "lat": 38.856319, "lon": -77.11153 }
   },
   {
     "id": "washington-liberty",
@@ -57,9 +72,12 @@
     "name": "Washington-Liberty Aquatics Center",
     "type": "indoor",
     "address": ["1301 N Stafford St", "Arlington, VA 22201"],
+    "summary": "Inside Washington-Liberty High School. Enter through Door #7.",
     "lockerRooms": { "mens": true, "womens": true, "family": true },
     "directions": "The pool is inside Washington-Liberty High School. Enter through Door #7.",
-    "metro": { "station": "Ballston-MU", "lines": ["orange", "silver"], "distance": "About half a mile from" }
+    "metro": { "station": "Ballston-MU", "lines": ["orange", "silver"], "distance": "About half a mile from" },
+    "calendarMatch": ["Washington-Liberty", "1301 N Stafford", "1301 N Quincy"],
+    "bikeshare": { "stationId": "32a59636-02e5-4c53-a437-020986923dca", "name": "Washington-Liberty High School / N Stafford St & Generals Way", "lat": 38.888282, "lon": -77.111066 }
   },
   {
     "id": "wilson",
@@ -68,9 +86,12 @@
     "name": "Wilson Aquatic Center",
     "type": "indoor",
     "address": ["4551 Fort Dr NW", "Washington, DC 20016"],
+    "summary": "On Fort Dr NW, a block from the Tenleytown-AU Metro. Metered parking outside.",
     "lockerRooms": { "mens": true, "womens": true, "family": true },
     "directions": "On-street metered parking is available immediately outside the pool along Fort Dr NW.",
-    "metro": { "station": "Tenleytown-AU", "lines": ["red"], "distance": "1 block from" }
+    "metro": { "station": "Tenleytown-AU", "lines": ["red"], "distance": "1 block from" },
+    "calendarMatch": ["Wilson Aquatic", "4551 Fort Dr"],
+    "bikeshare": { "stationId": "082632a8-1f3f-11e7-bf6b-3863bb334450", "name": "Wisconsin Ave & Brandywine St NW", "lat": 38.949813, "lon": -77.080217 }
   },
   {
     "id": "harry-thomas",
@@ -79,9 +100,12 @@
     "name": "Harry Thomas Sr. Pool",
     "type": "outdoor",
     "address": ["1743 Lincoln Rd NE", "Washington, DC 20002"],
+    "summary": "Next to Harry Thomas Recreation Center, just off North Capitol St and R St NE.",
     "lockerRooms": { "mens": true, "womens": true, "family": false },
     "directions": "The pool is next to Harry Thomas Recreation Center, just off North Capitol St and R St NE. Street parking is available.",
-    "metro": { "station": "NoMa-Gallaudet U", "lines": ["red"], "distance": "Nearest Metro is" }
+    "metro": { "station": "NoMa-Gallaudet U", "lines": ["red"], "distance": "Nearest Metro is" },
+    "calendarMatch": ["Harry Thomas", "1743 Lincoln"],
+    "bikeshare": { "stationId": "6d5ad96d-a704-4fa6-8b65-3ac643c5aa93", "name": "Lincoln Rd & Seaton Pl NE/Harry Thomas Rec Center", "lat": 38.915, "lon": -77.0078 }
   },
   {
     "id": "oxon-run",
@@ -90,8 +114,11 @@
     "name": "Oxon Run Pool",
     "type": "outdoor",
     "address": ["501 Mississippi Ave SE", "Washington, DC 20032"],
+    "summary": "In Oxon Run Park on Mississippi Ave SE, with street parking nearby.",
     "lockerRooms": { "mens": true, "womens": true, "family": false },
     "directions": "The pool is in Oxon Run Park on Mississippi Ave SE. Street parking is available.",
-    "metro": { "station": "Congress Heights", "lines": ["green"], "distance": "Nearest Metro is" }
+    "metro": { "station": "Congress Heights", "lines": ["green"], "distance": "Nearest Metro is" },
+    "calendarMatch": ["Oxon Run", "501 Mississippi"],
+    "bikeshare": { "stationId": "8083cb0d-c3a4-417e-b46e-afe6cf1a7e67", "name": "4th St & Mississippi Ave SE", "lat": 38.836, "lon": -77.0009 }
   }
 ]

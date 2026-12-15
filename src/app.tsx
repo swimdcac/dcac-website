@@ -16,7 +16,7 @@ import { RecordsPage } from './pages/RecordsPage.tsx'
 import { ScholarshipsPage } from './pages/ScholarshipsPage.tsx'
 import { DirectionsPage } from './pages/DirectionsPage.tsx'
 import { NotFoundPage } from './pages/NotFoundPage.tsx'
-import { metaFor, notFoundMeta, documentTitle } from './pageMeta.ts'
+import { metaFor, notFoundMeta, documentTitle } from './lib/pageMeta.ts'
 import './app.css'
 
 // Vite injects the deploy base; wouter wants it without the trailing slash,
@@ -43,6 +43,11 @@ function focusPage(target: HTMLElement | null) {
   el.focus({ preventScroll: true })
 }
 
+/** Paths that are one page under different URLs: a pool's directions open in
+ *  a modal over the list, so opening or closing one isn't a page change. */
+const pageOf = (path: string) =>
+  path.replace(/\/$/, '').replace(/^\/directions\/[^/]+$/, '/directions') || '/'
+
 /** Client-side navigation keeps the old scroll position, so start each new
  *  page at the top (or at its #anchor). Back/forward is left alone so the
  *  browser can restore where you were. Either way, focus moves to the new page. */
@@ -50,6 +55,7 @@ function ScrollReset() {
   const [path] = useLocation()
   const firstRender = useRef(true)
   const fromHistory = useRef(false)
+  const lastPage = useRef(pageOf(path))
 
   useEffect(() => {
     const onPop = () => { fromHistory.current = true }
@@ -60,6 +66,11 @@ function ScrollReset() {
   useEffect(() => {
     // the browser already handled the initial load, including any #anchor
     if (firstRender.current) { firstRender.current = false; return }
+    const page = pageOf(path)
+    const samePage = page === lastPage.current
+    lastPage.current = page
+    // a modal opening or closing over the page: leave scroll and focus alone
+    if (samePage) { fromHistory.current = false; return }
     const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null
     if (fromHistory.current) fromHistory.current = false
     // 'instant' overrides the smooth scroll-behavior set on <html>
@@ -93,7 +104,8 @@ export function App({ ssrPath }: { ssrPath?: string }) {
           <Route path="/coaches" component={CoachesPage} />
           <Route path="/records" component={RecordsPage} />
           <Route path="/scholarships" component={ScholarshipsPage} />
-          <Route path="/directions" component={DirectionsPage} />
+          {/* /directions/<pool id> is the same page with that pool's modal open */}
+          <Route path="/directions/:pool?" component={DirectionsPage} />
           {/* no path — matches anything the routes above didn't */}
           <Route component={NotFoundPage} />
         </Switch>

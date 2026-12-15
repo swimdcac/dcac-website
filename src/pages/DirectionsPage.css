@@ -8,17 +8,40 @@
 .pools-jump .chip:hover{filter:brightness(.97)}
 
 .pools{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.pool{background:var(--surface);border-radius:var(--radius-lg);padding:24px 26px}
-.pool-name{font-size:20px;color:var(--navy);margin-bottom:8px}
+/* the whole card opens the pool's modal: the name's link is stretched over it */
+.pool{position:relative;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius-lg);
+  padding:22px 24px;border:1px solid transparent;transition:border-color .2s,box-shadow .2s,transform .15s}
+.pool:hover{border-color:var(--blue-200);box-shadow:0 8px 22px rgba(4,44,83,.08);transform:translateY(-1px)}
+.pool:has(.pool-open:focus-visible){outline:2px solid var(--blue-400);outline-offset:2px}
+.pool-name{font-size:20px;color:var(--navy);margin-bottom:4px}
+.pool-open{color:inherit;text-decoration:none}
+.pool-open::after{content:'';position:absolute;inset:0;border-radius:inherit}
+.pool-open:focus-visible{outline:none}
+.pool-street{font-size:14.5px;color:var(--ink)}
+.pool-summary{font-size:15px;color:var(--muted);margin-top:8px}
+.pool-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+.pool-badge-metro{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--ink)}
+.pool-more{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:16px;
+  font-size:14px;font-weight:600;color:var(--blue-600)}
+.pool-more svg{transition:transform .2s}
+.pool:hover .pool-more svg{transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){.pool,.pool-more svg{transition:none}.pool:hover{transform:none}.pool:hover .pool-more svg{transform:none}}
+
+/* pool modal */
+.pool-kind{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-600)}
+.pool-modal-title{font-family:var(--display);font-size:26px;font-weight:600;color:var(--navy);line-height:1.15}
+.pool-modal .pool-section{border-top:1px solid var(--line);padding-top:16px}
+.pool-modal .pool-section:has(> .pool-tag){border-top:none;padding-top:0}
+
 /* DPR checks government-issued photo ID at the door of every pool it runs */
 .pool-tag{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;letter-spacing:.03em;color:var(--red-700);background:var(--red-50);border-radius:999px;padding:5px 12px 5px 10px}
 .pool-tag svg{flex:none}
 .pool-address{font-style:normal;color:var(--ink);font-size:15.5px;line-height:1.5}
 .pool-address span{display:block}
-/* white pills on the tinted card, so they read as buttons rather than another line of address */
+/* tinted pills on the white modal, so they read as buttons rather than another line of address */
 .pool-maps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pool-map{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--blue-600);
-  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px 7px 11px;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px 7px 11px;
   transition:border-color .2s,box-shadow .2s,transform .15s}
 .pool-map:hover{border-color:var(--blue-200);box-shadow:0 4px 12px rgba(4,44,83,.08);transform:translateY(-1px)}
 .pool-map svg{flex:none}
@@ -43,7 +66,22 @@
 .metro-green{background:#007A3D}
 .metro-silver{background:#6E7271}
 
+/* Capital Bikeshare — live counts from the GBFS feed (src/lib/useBikeshare.ts) */
+.pool-section .bike-station{color:var(--ink)}
+.bike-station strong{font-weight:600;color:var(--navy)}
+.pool-section .pool-maps{margin-top:10px}
+.bike-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.bike-stat{background:var(--surface);border-radius:var(--radius);padding:10px 12px;min-height:66px;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}
+.bike-stat dt{font-size:12.5px;color:var(--muted)}
+.bike-stat dd{font-family:var(--display);font-size:26px;font-weight:600;line-height:1.1;color:var(--navy)}
+.bike-stat.empty dd{color:var(--muted)}
+.bike-stat.skel{animation:skel 1.4s ease-in-out infinite}
+.pool-section .bike-meta{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:13px}
+.bike-live{width:7px;height:7px;border-radius:50%;background:var(--teal-700);box-shadow:0 0 0 3px var(--teal-50)}
+.pool-section .bike-warn{margin-top:10px;font-size:14px;color:var(--red-700)}
+
 @media(max-width:760px){
   .pools{grid-template-columns:1fr}
+  .bike-stat dd{font-size:22px}
   .pools-jump-group{align-items:flex-start;flex-direction:column;gap:8px}
 }

@@ -1,4 +1,4 @@
-import type { Theme } from '../useSchedule.ts'
+import type { Theme } from '../lib/useSchedule.ts'
 import './ThemeTag.css'
 
 interface ThemeTagProps {

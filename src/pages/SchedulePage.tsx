@@ -1,11 +1,14 @@
 import { Link } from 'wouter'
-import { useState, useMemo, useRef, useEffect } from 'preact/hooks'
-import { useSchedule, WEEKDAYS, type ScheduleDay } from '../useSchedule.ts'
+import { useState, useMemo } from 'preact/hooks'
+import { useSchedule, WEEKDAYS, type ScheduleDay } from '../lib/useSchedule.ts'
 import { ThemeTag } from '../components/ThemeTag.tsx'
+import { Modal } from '../components/Modal.tsx'
+import { Icon } from '../components/Icon.tsx'
+import arrowRightSvg from '../assets/icons/arrow-right.svg?raw'
 import {
   downloadPractice, googlePracticeUrl, embedUrl,
   subscribeApple, subscribeGoogle, subscribeIcs,
-} from '../calendarLinks.ts'
+} from '../lib/calendarLinks.ts'
 import './SchedulePage.css'
 
 export function SchedulePage() {
@@ -145,71 +148,57 @@ function SubscribeBar() {
 }
 
 function DayModal({ day, onClose }: { day: ScheduleDay | null; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (day && !el.open) el.showModal()
-    else if (!day && el.open) el.close()
-    // showModal() blocks interaction but not scrolling, so pin the page ourselves.
-    document.body.classList.toggle('modal-open', !!day)
-    return () => document.body.classList.remove('modal-open')
-  }, [day])
-
   return (
-    <dialog
-      className="day-modal"
-      ref={ref}
+    <Modal
+      open={!!day}
       onClose={onClose}
-      // The dialog box is the backdrop; the padded inner div swallows content clicks.
-      onClick={e => { if (e.target === ref.current) ref.current?.close() }}
-      aria-labelledby="day-modal-title"
+      labelledBy="day-modal-title"
+      head={day && (
+        <>
+          <p className="modal-dow">{day.isToday ? 'Today' : day.name}</p>
+          <h3 className="modal-date" id="day-modal-title">{day.month} {day.date}</h3>
+          {day.theme && (
+            <span className="modal-theme">
+              <ThemeTag theme={day.theme} variant="pill" />
+            </span>
+          )}
+        </>
+      )}
     >
       {day && (
-        <div className="modal-inner">
-          <div className="modal-head">
-            <div>
-              <p className="modal-dow">{day.isToday ? 'Today' : day.name}</p>
-              <h3 className="modal-date" id="day-modal-title">{day.month} {day.date}</h3>
-              {day.theme && (
-                <span className="modal-theme">
-                  <ThemeTag theme={day.theme} variant="pill" />
-                </span>
-              )}
-            </div>
-            <button className="modal-x" type="button" onClick={() => ref.current?.close()} aria-label="Close">
-              ✕
-            </button>
-          </div>
-          <ul className="detail-list">
-            {day.practices.map(p => (
-              <li key={p.id} className="ev">
-                <div className="ev-main">
-                  <span className="ev-time">{p.time}</span>
-                  <span className="ev-title">{p.title}</span>
-                  {p.fullLocation && <span className="ev-loc">{p.fullLocation}</span>}
-                </div>
-                <div className="ev-add">
-                  <span className="ev-add-lbl">Add to</span>
-                  <a
-                    className="mini"
-                    href={googlePracticeUrl(p)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Google
-                  </a>
-                  <button className="mini" type="button" onClick={() => downloadPractice(p)}>
-                    Apple
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="detail-list">
+          {day.practices.map(p => (
+            <li key={p.id} className="ev">
+              <div className="ev-main">
+                <span className="ev-time">{p.time}</span>
+                <span className="ev-title">{p.title}</span>
+                {p.fullLocation && <span className="ev-loc">{p.fullLocation}</span>}
+                {p.poolId && (
+                  <Link href={`/directions/${p.poolId}`} className="ev-dir">
+                    Directions
+                    <Icon svg={arrowRightSvg} />
+                  </Link>
+                )}
+              </div>
+              <div className="ev-add">
+                <span className="ev-add-lbl">Add to</span>
+                <a
+                  className="mini"
+                  href={googlePracticeUrl(p)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Google
+                </a>
+                <button className="mini" type="button" onClick={() => downloadPractice(p)}>
+                  Apple
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
       )}
-    </dialog>
+    </Modal>
   )
 }
 

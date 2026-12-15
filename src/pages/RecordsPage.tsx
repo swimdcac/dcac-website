@@ -4,7 +4,7 @@ import { Callout } from '../components/Callout.tsx'
 import {
   useRecords, COURSES, SHEET_URL,
   type Course, type RecordKind, type AgeGroup, type RecordLine, type Swim,
-} from '../useRecords.ts'
+} from '../lib/useRecords.ts'
 import './RecordsPage.css'
 import { Icon } from '../components/Icon.tsx'
 import searchSvg from '../assets/icons/search.svg?raw'

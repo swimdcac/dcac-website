@@ -1,6 +1,6 @@
 import { renderToString } from 'preact-render-to-string'
 import { App } from './app.tsx'
-import { metaFor, notFoundMeta, documentTitle, SITE_NAME, SITE_URL } from './pageMeta.ts'
+import { metaFor, notFoundMeta, documentTitle, SITE_NAME, SITE_URL } from './lib/pageMeta.ts'
 
 /*
  * Build-time prerendering (wired up in vite.config.ts). The plugin calls this
@@ -33,7 +33,7 @@ type HeadElement = { type: 'meta' | 'link'; props: Record<string, string> }
 function head(url: string) {
   const notFound = url === '/404.html'
   const meta = notFound ? notFoundMeta : metaFor(url)
-  if (!meta) throw new Error(`No page metadata for "${url}" — add it to src/pageMeta.ts`)
+  if (!meta) throw new Error(`No page metadata for "${url}" — add it to src/lib/pageMeta.ts`)
 
   const title = documentTitle(meta)
   // GitHub Pages redirects /about to /about/, so that's the canonical form

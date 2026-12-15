@@ -1,5 +1,5 @@
 import { Link } from 'wouter'
-import { useSchedule } from '../useSchedule.ts'
+import { useSchedule } from '../lib/useSchedule.ts'
 import { ThemeTag } from './ThemeTag.tsx'
 import './SchedulePreview.css'
 import { Icon } from './Icon.tsx'

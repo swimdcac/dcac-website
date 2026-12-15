@@ -8,6 +8,8 @@
  * one is missing.
  */
 
+import pools from '../content/pools.json'
+
 export const SITE_NAME = 'District of Columbia Aquatics Club'
 
 /**
@@ -56,7 +58,7 @@ const pages: Record<string, PageMeta> = {
   },
   '/directions': {
     title: 'Pool directions',
-    description: 'Where DCAC practices: addresses, parking, entrances, locker rooms, and the nearest Metro station for each pool.',
+    description: 'Where DCAC practices: addresses, parking, entrances, locker rooms, and the nearest Metro and Capital Bikeshare station for each pool.',
     image: images.practice,
   },
   '/competition': {
@@ -104,6 +106,15 @@ const pages: Record<string, PageMeta> = {
     description: "Reach DCAC's board by email, mail, or phone.",
     image: images.intrasquad,
   },
+}
+
+// each pool's modal has its own URL (see DirectionsPage), so it gets its own preview too
+for (const pool of pools) {
+  pages[`/directions/${pool.id}`] = {
+    title: pool.name,
+    description: `${pool.summary} Directions, parking, locker rooms, and the nearest Metro and Capital Bikeshare station.`,
+    image: images.practice,
+  }
 }
 
 export const notFoundMeta: PageMeta = {
